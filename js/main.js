@@ -535,6 +535,22 @@
     }
 
     function bindEvents() {
+        var themeBtn = document.getElementById('themeToggleBtn');
+        var themeMeta = document.getElementById('themeColorMeta');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', function () {
+                var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                var next = cur === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                if (themeMeta) {
+                    themeMeta.setAttribute('content', next === 'light' ? '#f3f6ff' : '#050811');
+                }
+                try {
+                    localStorage.setItem('prophet-theme', next);
+                } catch (e) {}
+            });
+        }
+
         elements.searchInput.addEventListener('input', function () {
             state.query = elements.searchInput.value.trim();
             state.currentPage = 1;
